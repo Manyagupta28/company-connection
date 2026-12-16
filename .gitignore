@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+server/node_modules/
+client/node_modules/
+
+# Environment variables
+.env
+server/.env
+client/.env
+*.env.local
+atlas-credentials.env
+
+# Builds & logs
+client/dist/
+logs/
+*.log
+
+# Uploaded user files
+server/uploads/
+uploads/
+
