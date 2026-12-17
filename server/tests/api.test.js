@@ -145,14 +145,20 @@ describe('Deterministic Eligibility, Skill Gap & Gemini Guardrails', () => {
   });
 
   it('Gemini service fails gracefully with 503 when GEMINI_API_KEY is missing', async () => {
-    await assert.rejects(
-      () => reviewResumeWithAI({ resumeText: 'Sample student resume with React and Node.js' }),
-      (err) => err.statusCode === 503 && /not configured/i.test(err.message)
-    );
-    await assert.rejects(
-      () => generatePlacementChatReply({ messages: [{ sender: 'user', message: 'Hi' }] }),
-      (err) => err.statusCode === 503
-    );
+    const originalApiKey = env.geminiApiKey;
+    env.geminiApiKey = '';
+    try {
+      await assert.rejects(
+        () => reviewResumeWithAI({ resumeText: 'Sample student resume with React and Node.js' }),
+        (err) => err.statusCode === 503 && /not configured/i.test(err.message)
+      );
+      await assert.rejects(
+        () => generatePlacementChatReply({ messages: [{ sender: 'user', message: 'Hi' }] }),
+        (err) => err.statusCode === 503
+      );
+    } finally {
+      env.geminiApiKey = originalApiKey;
+    }
   });
 });
 

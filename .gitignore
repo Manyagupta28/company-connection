@@ -9,6 +9,7 @@ server/.env
 client/.env
 *.env.local
 atlas-credentials.env
+apigemini.md
 
 # Builds & logs
 client/dist/

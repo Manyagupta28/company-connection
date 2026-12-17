@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import DashboardLayout from '../../components/common/DashboardLayout';
 import { LoadingSpinner, StatusBadge } from '../../components/common/UI';
-import api from '../../services/api';
+import api, { API_BASE_URL } from '../../services/api';
 
 const STAGES = ['applied', 'shortlisted', 'interviewing', 'offered', 'rejected'];
 
@@ -78,7 +78,7 @@ export default function JobApplicantsPage() {
                 ))}
                 {app.resumeId?._id && (
                   <a
-                    href={`${import.meta.env.VITE_API_URL || 'http://localhost:5000/api'}/students/resumes/${app.resumeId._id}/download`}
+                    href={`${API_BASE_URL}/students/resumes/${app.resumeId._id}/download`}
                     target="_blank"
                     rel="noreferrer"
                     className="ml-auto text-xs text-cyan-400 hover:underline"

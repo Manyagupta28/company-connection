@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import DashboardLayout from '../../components/common/DashboardLayout';
 import { LoadingSpinner, StatusBadge } from '../../components/common/UI';
-import api from '../../services/api';
+import api, { API_BASE_URL } from '../../services/api';
 
 export default function AdminVerificationsPage() {
   const [items, setItems] = useState([]);
@@ -58,7 +58,7 @@ export default function AdminVerificationsPage() {
                   {v.documentUrls.map((_, idx) => (
                     <a
                       key={idx}
-                      href={`${import.meta.env.VITE_API_URL || 'http://localhost:5000/api'}/verifications/admin/document/${v._id}/${idx}`}
+                      href={`${API_BASE_URL}/verifications/admin/document/${v._id}/${idx}`}
                       target="_blank"
                       rel="noreferrer"
                       className="text-cyan-400 hover:underline"

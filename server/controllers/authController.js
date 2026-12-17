@@ -9,11 +9,18 @@ import { sendEmail } from '../services/mailService.js';
 const signToken = (user) =>
   jwt.sign({ id: user._id, role: user.role }, env.jwtSecret, { expiresIn: '7d' });
 
+const getCookieOptions = () => {
+  const isProd = env.nodeEnv === 'production';
+  return {
+    httpOnly: true,
+    sameSite: isProd ? 'none' : 'lax',
+    secure: isProd,
+  };
+};
+
 const setAuthCookie = (res, token) => {
   res.cookie('token', token, {
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: env.nodeEnv === 'production',
+    ...getCookieOptions(),
     maxAge: 7 * 24 * 60 * 60 * 1000,
   });
 };
@@ -161,7 +168,7 @@ export const login = asyncHandler(async (req, res) => {
 });
 
 export const logout = asyncHandler(async (req, res) => {
-  res.clearCookie('token');
+  res.clearCookie('token', getCookieOptions());
   res.json({ success: true, message: 'Logged out successfully' });
 });
 
